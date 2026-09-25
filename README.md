@@ -39,6 +39,7 @@ These posts were originally published on
 | 2025-02-24 | [VTK: The polyglot toolkit](vtk-the-polyglot/vtk-the-polyglot.md) | VTK across 10 programming languages |
 | 2026-02-25 | [VTK + Tcl/Tk: The Return](vtk-tcl-tk/vtk-tcl-tk.md) | Reviving VTK's Tcl/Tk bindings via Python interop |
 | 2026-03-02 | [Basic Trame + VTK in Jupyter](basic-trame/basic-trame.md) | Interactive VTK exploration with trame in Jupyter |
+| 2026-03-14 | [Pipelines in Python](pipelines-in-python/pipelines-in-python.md) | Python pipeline operator shortcuts |
 
 ## Structure
 
@@ -50,6 +51,9 @@ blog-name/
   images/            # Referenced images (if any)
   examples/          # Code examples (if any)
 ```
+
+`tools/check_examples.py` runs the `>>>` examples in a post against a VTK
+build and reports any output that no longer matches what the post shows.
 
 ## License
 
