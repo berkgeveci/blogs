@@ -27,15 +27,20 @@ Pythonic API series (planned 2026-09-24, in suggested order):
 - [ ] Pythonic VTK: why and how (= Pythonic VTK vision; skip properties/kwargs/>>, the 9.4 kitware.com post has them)
 - [ ] Math Objects That Behave Like Math (draft in vtk-math-objects/; everything in it is master-only, targets the next release)
 - [ ] Selections Are Sets (= Selections with set algebra; draft in vtk-selections/; master-only API; blocked on the from_blocks field type and the VTK array & / mask bugs)
-- [ ] Containers that act like containers (collections, string arrays, networkx, ASE/RDKit)
+- [ ] Graphs and Molecules (split from 'Containers'; draft in vtk-graphs-molecules/; master-only; blocked on from_networkx/to_networkx string bugs and the __call__ sequence check). The small containers (collections, vtkDataArraySelection, string/variant arrays) fold into the capstone.
 - [ ] vtkPythonAlgorithm, Twelve Years Later (draft in vtk-python-algorithm-revisited/; needs h5py; run the checker from a scratch dir, it writes data*.h5; info-as-dict is master-only)
-- [ ] Parallel Python without MPI (pickling, free-threaded Python; measure first)
-  - Pickling every data object (AMR, PDC, override classes) is unverified; the claim
-    was taken out of the datasets post. Check list in
-    ~/Work/Obsidian/VTK-ARRAY-TODOS.md (Data model).
 - [ ] DLPack: VTK arrays with PyTorch, CuPy and JAX (PARKED 2026-09-25: DLPack support needs more work; draft in vtk-dlpack/)
 
 Later, when the code lands:
 
-- [ ] Views and widgets (pair with imgui-bundle)
+- [ ] Views and representations series (planned 2026-09-25; code is the views-scivis stack,
+      branch views-scivis-selection-ownership in ~/Work/VTK/views-scivis, build
+      /usr/local/scratch/builds/vtk/views-scivis; publish after the stack lands).
+      Check with PYTHONPATH=<build>/lib/python3.13/site-packages:tools/hide_views (no windows);
+      make images with tools/snapshot_views.py <post> view=file.png ...:
+  - [ ] 1. A View, Already Built (show(), properties, delegation, containers, light kit, camera presets, a screenshot) -- draft in vtk-views-1-a-view/
+  - [ ] 2. Color That Means Something (ColorByPointArray, view-owned scalar bars, lookup table manager, per-block color; color schemes skipped for now) -- draft in vtk-views-2-color/
+  - [ ] 3. Volumes and Annotations (volume representation, text overlays, grid axes, data-less representations) -- draft in vtk-views-3-volumes/
+  - [ ] 4. Pointing at Things (selector, per-representation selection, widgets) -- draft in vtk-views-4-pointing/
+  - [ ] 5. From Script to App (the view in imgui-bundle; export to glTF/OBJ) (= VTK with imgui-bundle) -- draft in vtk-views-5-app/; needs an app screenshot
 - [ ] Python array API standard, units, vtk_express
