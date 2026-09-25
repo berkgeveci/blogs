@@ -135,9 +135,8 @@ If you are coming from my 2014 blogs, note that the old
 with `dataset_adapter`, which is deprecated. On the new arrays it fails with an
 `AttributeError`. `functions` is where those algorithms live now.
 
-TODO(Berk): next-post teaser. The reductions in `functions` (`sum`, `mean`,
-`max` etc.) take a `controller` and work across MPI ranks and across the
-blocks of composite datasets, which sets up "Composite and parallel data".
+In my next blog, I will step back from arrays to the datasets they live in,
+and build points and cells straight from numpy.
 
 TODO(Berk): thanks. Git history credits `functions.py` to you; the 2014
 `algorithms` module it replaces was yours too.

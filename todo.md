@@ -15,15 +15,24 @@ Pythonic API series (planned 2026-09-24, in suggested order):
 - [ ] Who Owns This Memory? (draft in vtk-arrays-memory/)
 - [ ] Arrays That Aren't There (draft in vtk-implicit-arrays/)
 - [ ] Math on Meshes (draft in vtk-math-on-meshes/)
+- [ ] Datasets Are Python Objects (draft in vtk-datasets-in-python/)
+- [ ] One Array, Many Pieces (= Composite and parallel data; draft in vtk-composite-and-parallel/)
+  - Before posting: the int8 boolean-mask bug, `functions` silently local without
+    VTK::ParallelMPI4Py, and the per-block repr crash (all in
+    ~/Work/Obsidian/VTK-ARRAY-TODOS.md); find out where readers get a VTK with MPI
+    and mpi4py support; decide on ghost cells (TODO(Berk) in the draft).
+- [ ] VTK Meets pandas and xarray (draft in vtk-pandas-xarray/)
+  - Tests need pooch for xr.tutorial (installed to the session scratchpad, not the venv);
+    the tutorial files are cached in ~/Library/Caches/xarray_tutorial_data.
 - [ ] Pythonic VTK: why and how (= Pythonic VTK vision; skip properties/kwargs/>>, the 9.4 kitware.com post has them)
-- [ ] Datasets are Python objects (points, cells, meshes from numpy; skip point_data basics, "a new take" has them)
-- [ ] Composite and parallel data (VTKPartitionedArray, MPI reductions)
-- [ ] VTK meets pandas and xarray
-- [ ] Math objects that behave like math (vectors, colors, matrices, implicit functions)
+- [ ] Math Objects That Behave Like Math (draft in vtk-math-objects/; everything in it is master-only, targets the next release)
 - [ ] Selections with set algebra
 - [ ] Containers that act like containers (collections, string arrays, networkx, ASE/RDKit)
-- [ ] vtkPythonAlgorithm, twelve years later
+- [ ] vtkPythonAlgorithm, Twelve Years Later (draft in vtk-python-algorithm-revisited/; needs h5py; run the checker from a scratch dir, it writes data*.h5; info-as-dict is master-only)
 - [ ] Parallel Python without MPI (pickling, free-threaded Python; measure first)
+  - Pickling every data object (AMR, PDC, override classes) is unverified; the claim
+    was taken out of the datasets post. Check list in
+    ~/Work/Obsidian/VTK-ARRAY-TODOS.md (Data model).
 - [ ] DLPack: VTK arrays with PyTorch, CuPy and JAX (PARKED 2026-09-25: DLPack support needs more work; draft in vtk-dlpack/)
 
 Later, when the code lands:
