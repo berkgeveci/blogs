@@ -83,8 +83,6 @@ The indexed one is the most useful of the views in my experience. It's how
 you hand a filter a subset of an array, or the same array in a different
 order, without paying for a copy.
 
-TODO(Berk): "in my experience" is my guess at your view; keep, change or drop.
-
 ## Staying lazy
 
 Here is what makes them pleasant to use from Python: when there's a shortcut,
@@ -171,9 +169,8 @@ was left alone. There are strategies for constant arrays and more.
   (24000000, 1)
   ```
 
-TODO(Berk): next-post teaser. The philosophy post promised "a lot more to say
-about `functions`", so "Math on meshes" (`vtkmodules.util.functions`) is the
-natural candidate; "Datasets are Python objects" is the other.
+In my next blog, I will get to something numpy cannot do at all: math that
+needs the mesh, like gradients, vorticity and cell volumes.
 
 TODO(Berk): thanks. The C++ framework is from the four people above (their
 post is linked); the Python layer is mostly your work.
