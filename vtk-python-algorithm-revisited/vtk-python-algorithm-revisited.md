@@ -183,7 +183,8 @@ bookkeeping. When a pipeline doesn't do what you expect, this is the first
 place to look.
 
 TODO(Berk): the dictionary-style `vtkInformation` / `vtkInformationVector` API
-(84fb46203f, 2026-02-27) is master-only, like the math objects; say which release.
+is master-only, like the math objects (merged July 2, 2026, after 9.7
+branched); say which release.
 Also, a gotcha I hit while writing this: a new pipeline called with `()` after
 `contour.UpdateTimeStep(5)` got time step 5 from the reader too (the time request
 stays on the reader's output), which is why the filter section comes before the

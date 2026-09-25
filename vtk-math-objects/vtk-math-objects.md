@@ -7,9 +7,11 @@ everything out: `GetElement(i, j)` for a matrix entry, `Multiply4x4()` for a
 product, `AddFunction()` and `SetOperationTypeToDifference()` to combine two
 shapes. Now they behave like the math they represent.
 
-TODO(Berk): everything in this blog is on master, not in 9.7.x (the tuple
-operators, the matrix API and the implicit function API are all from 2026).
-Say which release they arrive in, and that the nightly wheels have them.
+TODO(Berk): everything in this blog is on master, not in 9.7.x. The tuple
+operators, the matrix API and the implicit function API were merged to master
+July 2-4, 2026, a week after 9.7 branched (rc0, June 25), and weren't
+backported. Say which release they arrive in, and that the nightly wheels have
+them.
 
 ## Vectors and colors
 
