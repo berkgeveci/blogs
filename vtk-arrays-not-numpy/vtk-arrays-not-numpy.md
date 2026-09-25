@@ -158,9 +158,9 @@ silently a copy in exactly the cases VTK cares about.
 Protocols over inheritance is also where the rest of the Python world went.
 The [Python array API standard](https://data-apis.org/array-api/latest/) is
 built around `__array_namespace__()`, which VTK arrays don't implement yet.
-GPU libraries such as PyTorch and CuPy share memory through DLPack, and I have
-a DLPack interface for VTK arrays in the works. Both fit the "VTK array is
-the object" design much better than a subclass ever could.
+GPU libraries such as PyTorch and CuPy share memory through DLPack, and VTK
+has started to speak it too. Both fit the "VTK array is the object" design
+much better than a subclass ever could.
 
 In my next blog, I will look at something I glossed over in "The price":
 when VTK and numpy share memory, who owns it, and what happens when one side

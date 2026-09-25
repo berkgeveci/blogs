@@ -106,7 +106,7 @@ array([0., 2., 4., 6.])
 Back in [2015](../zero-copy-sync-templates/zero-copy-sync-templates.md), VTK
 at least printed a warning when `GetVoidPointer()` had to generate a copy of
 a mapped array. `to_numpy()` copies an SOA array without a word. That is fine,
-as long as you know.
+as long as you are aware.
 
 ## Who keeps it alive
 
@@ -188,13 +188,7 @@ after VTK has freed that memory is undefined behavior. So the rule is simple:
 if you resize an array (`InsertNextValue()`, `SetNumberOfTuples()`,
 `Resize()` etc.), get a fresh view afterwards.
 
-TODO(Berk): the warning text above is the real message; the REPL prints it
-with a location prefix (`<python-input-N>:1:` in the 3.13 REPL), which I
-dropped.
-
-TODO(Berk): next-post teaser. Everything here is about memory on the host.
-DLPack (branch `dlpack-interop`, MR !13593) asks the same question for GPU
-memory, with higher stakes, and would make a natural sequel once it lands.
-"Arrays that aren't there" (implicit arrays) is the other candidate.
+In my next blog, I will look at arrays that sidestep the question
+altogether, because they have no memory at all: implicit arrays.
 
 TODO(Berk): thanks.
