@@ -62,7 +62,7 @@ changes to `c` no longer reach the dataset. If sharing matters, check with
 `np.shares_memory()` or hand over a contiguous array.
 
 Assigning a VTK array is a slightly different story. As I showed
-[before](../vtk-arrays-in-python/vtk-arrays-in-python.md), the dataset gets a
+[before](https://www.kitware.com/vtk-arrays-in-python-reprise/), the dataset gets a
 new VTK array object that points to the same memory. Same memory, different
 object.
 
@@ -103,7 +103,7 @@ into a fresh array. Writing to that array does nothing to the VTK array.
 array([0., 2., 4., 6.])
 ```
 
-Back in [2015](../zero-copy-sync-templates/zero-copy-sync-templates.md), VTK
+Back in [2015](https://www.kitware.com/converting-pointer-based-algorithms-to-zero-copy-arrays/), VTK
 at least printed a warning when `GetVoidPointer()` had to generate a copy of
 a mapped array. `to_numpy()` copies an SOA array without a word. That is fine,
 as long as you are aware.
@@ -190,5 +190,3 @@ if you resize an array (`InsertNextValue()`, `SetNumberOfTuples()`,
 
 In my next blog, I will look at arrays that sidestep the question
 altogether, because they have no memory at all: implicit arrays.
-
-TODO(Berk): thanks.
