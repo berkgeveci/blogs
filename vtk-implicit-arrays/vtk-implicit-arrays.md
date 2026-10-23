@@ -23,7 +23,7 @@ VTKStructuredPointArray(shape=(9261, 3), dims=(21, 21, 21), dtype=float64)
 (`GetActualMemorySize()` reports KiB). An image knows its origin, spacing and
 dimensions, and the point array computes a coordinate when you ask for it.
 
-Back in [2015](../zero-copy-arrays/zero-copy-arrays.md), I wrote a constant
+Back in [2015](https://www.kitware.com/zero-copy-arrays/), I wrote a constant
 array and an implicit points array for image data as examples of what VTK's
 then-new mapped arrays could do. Both ideas are in VTK proper now, as
 `vtkConstantArray` and `vtkStructuredPointArray`, along with a few more, and
@@ -172,5 +172,5 @@ was left alone. There are strategies for constant arrays and more.
 In my next blog, I will get to something numpy cannot do at all: math that
 needs the mesh, like gradients, vorticity and cell volumes.
 
-TODO(Berk): thanks. The C++ framework is from the four people above (their
-post is linked); the Python layer is mostly your work.
+Many thanks to Julien Fausty, Charles Gueunet, Timothée Chabat and Mathieu
+Westphal for the C++ implicit array framework that all of this is built on.
