@@ -1,6 +1,6 @@
 # Why VTK Arrays Are Not NumPy Arrays (Anymore)
 
-In my [last blog](../vtk-arrays-in-python/vtk-arrays-in-python.md), I promised to
+In my [last blog](https://www.kitware.com/vtk-arrays-in-python-reprise/), I promised to
 get into the philosophy of the latest rewrite of VTK arrays in Python. Here it
 is. Let's start with the line that looks like a step backwards.
 
@@ -13,16 +13,12 @@ is. Let's start with the line that looks like a step backwards.
 False
 ```
 
-In [2014](../vtk-python/vtk-python.md), and again in my
+In [2014](https://www.kitware.com/improved-vtk-numpy-integration/), and again in my
 [2024 take](https://www.kitware.com/vtk-and-numpy-a-new-take/), the same check
 printed `True`. Getting a real numpy array was the whole point. So why did we
 stop?
 
 ## Three rewrites
-
-TODO(Berk): confirm this is the count you meant by "third major rewrite".
-`vtk-plans` also says the 2014 module started as ParaView's numpy integration
-code, if you want to mention that.
 
 The first was `numpy_support`, which Prabhu Ramachandran added in 2008. It
 converts: `vtk_to_numpy()` and `numpy_to_vtk()`. The second was the
@@ -113,7 +109,7 @@ As an ndarray, that would have to be a copy too.
 ## Arrays that know where they came from
 
 There is a second reason, and I wrote about it back in
-[2014](../vtk-plans/vtk-plans.md): "VTK brings a full-featured data model that
+[2014](https://www.kitware.com/vtk-my-perspective-on-direction-and-upcoming-developments/): "VTK brings a full-featured data model that
 goes beyond n-dimensional arrays to the picture." An array from a dataset
 knows which dataset it came from, and so does the result of a mesh-aware
 function:
@@ -166,5 +162,4 @@ In my next blog, I will look at something I glossed over in "The price":
 when VTK and numpy share memory, who owns it, and what happens when one side
 lets go?
 
-TODO(Berk): thanks. Git history credits the 2008 `numpy_support` to Prabhu
-Ramachandran; the rest of the Python array layer is mostly your work.
+Many thanks to Prabhu Ramachandran for the initial implementation of `numpy_support` in 2008.

@@ -1,5 +1,7 @@
 # VTK Arrays in Python, Reprise
 
+PS: The examples in the blog requires VTK master, VTK nightly or VTK > 9.7.
+
 I keep coming back to this. Maybe because there is so much to uncover.
 We recently finished the third major rewrite of how VTK arrays can be processed
 in Python. I think that we got it right this time. I won't get into the 
@@ -41,13 +43,6 @@ np.float32(37.353104)
 
 >>> w.point_data['rtdata_p_1'] = rtdata_p_1
 ```
-
-TODO(Berk): the two printed outputs above (`rtdata + 2` and `rtdata_p_1`)
-are from a build with the scalar promotion fix (branch
-`python-array-scalar-promotion`, headed for 9.7.2). Without it, `rtdata + 2`
-comes out float64 and prints `[62.76346588 87.87795258 ...]`. Publish after the
-fix lands, or show the old output. You could also mention finding the bug while
-writing this post (it's a good candor beat), if you want to.
 
 You might think that this is essentially the same as
 [before](https://www.kitware.com/vtk-and-numpy-a-new-take/). It is not.
@@ -233,10 +228,4 @@ whole point.
 In my next blog, I will finally get into the philosophy of it all: why VTK
 arrays stopped being numpy arrays, and why I think that is the right call.
 
-TODO(Berk): thanks. From git history, the Python array layer is mostly your
-work. David Gobbi's `unwrap-generic-array-template` is part of the templated
-array wrapping behind `vtkSOADataArrayTemplate[np.float32]`, and the C++
-implicit array framework came from Julien Fausty, Charles Gueunet, Timothée
-Chabat and Mathieu Westphal
-([their post](https://www.kitware.com/vtkimplicitarrays-a-new-vtk-framework-for-manipulating-array-like-data/)).
-Credit "my intern Claude" too, if you like.
+Thanks to David Gobbi, Spiros Tsolakis, Julien Fausty, Charles Gueunet, Timothée Chabat and Mathieu Westphal for their contributions to this work.
