@@ -79,11 +79,7 @@ sources.vtkSphereSource() >> append
 
 ## Multiple ports
 
-You might be wondering how multiple port filters are handled. Take `vtkClipPolyData`. It
-splits a polygonal dataset into two parts: one on the positive side of an [implicit
-function](https://book.vtk.org/en/latest/VTKBook/06Chapter6.html#implicit-functions),
-the other on the negative side. So the filter has two output ports. Here is an example
-pipeline:
+You might be wondering how multiple port filters are handled. Take `vtkClipPolyData`. It splits a polygonal dataset into two parts: one on the positive side of an [implicit function](https://book.vtk.org/en/latest/VTKBook/06Chapter6.html#implicit-functions), the other on the negative side. So the filter has two output ports. Here is an example pipeline:
 
 ```python
 from vtkmodules import vtkCommonDataModel as data_model
@@ -107,8 +103,7 @@ select_ports(clip, 0) >> mapper0
 select_ports(clip, 1) >> mapper1
 ```
 
-You can also use it to select input ports. For example, the `vtkStreamTracer` filters
-expects two input ports: the vector dataset (port 0), the seed dataset (port 1).
+You can also use it to select input ports. For example, the `vtkStreamTracer` filters expects two input ports: the vector dataset (port 0), the seed dataset (port 1).
 
 ```python
 stream_tracer = filters_flowpaths.vtkStreamTracer()
@@ -116,15 +111,11 @@ plot3d_data >> select_ports(0, stream_tracer)
 line_seeds >> select_ports(1, stream_tracer)
 ```
 
-Note that the syntax is asymmetric. For output ports: `select_ports(filter, port)`, for input
-ports: `select_ports(port, filter)`. If there is a crazy filter out there that has multiple
-input ports and multiple output ports, we got you covered: `select_ports(input_port, filter, output_port)` (please don't try this at home).
+Note that the syntax is asymmetric. For output ports: `select_ports(filter, port)`, for input ports: `select_ports(port, filter)`. If there is a crazy filter out there that has multiple input ports and multiple output ports, we got you covered: `select_ports(input_port, filter, output_port)` (please don't try this at home).
 
 ## Pipeline objects
 
-One more trick up our sleeves. The `>>` operator returns a proper pipeline
-object which can be used to create what I would call pipeline operators.
-For example:
+One more trick up our sleeves. The `>>` operator returns a proper pipeline object which can be used to create what I would call pipeline operators. For example:
 
 ```python
 shrink = filters_general.vtkShrinkPolyData()
@@ -148,8 +139,7 @@ sphere = sphere_source.GetOutput()
 shrinked_clipped_sphere = pipeline(sphere)
 ```
 
-I admit that this example was a bit too verbose. Let's make it
-simpler as a teaser for a future post.
+I admit that this example was a bit too verbose. Let's make it simpler as a teaser for a future post.
 
 ```python
 shrink = filters_general.vtkShrinkPolyData()
