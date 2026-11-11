@@ -1,6 +1,6 @@
 # Arrays That Aren't There
 
-In my [last blog](../vtk-arrays-memory/vtk-arrays-memory.md), I said that
+In my [last blog](https://www.kitware.com/who-owns-this-memory/), I said that
 `to_numpy()` on an implicit array computes the values into a fresh array,
 because an implicit array has no memory. It's time to look at them properly.
 You have probably used one already without knowing it:

@@ -156,7 +156,7 @@ array([[1., 0., 0.],
 
 Neither of these stores its points. They are computed from the origin and
 spacing, or from the coordinates, as in my
-[implicit arrays blog](../vtk-implicit-arrays/vtk-implicit-arrays.md).
+[implicit arrays blog](https://www.kitware.com/arrays-that-arent-there/).
 
 A structured grid does store its points, so it can bend. Here is a quarter
 of a thick cylindrical shell, built in polar coordinates with the same

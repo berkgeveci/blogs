@@ -127,7 +127,7 @@ an image and pull out its surface:
 ```
 
 The image's points are implicit (see my
-[implicit arrays blog](../vtk-implicit-arrays/vtk-implicit-arrays.md)), so
+[implicit arrays blog](https://www.kitware.com/arrays-that-arent-there/)), so
 this computes 226,981 coordinates on the fly and evaluates the shape at each
 of them, in a few milliseconds.
 

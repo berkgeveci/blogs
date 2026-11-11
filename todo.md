@@ -3,17 +3,17 @@ My tasks:
 - [x] VTK/Tcl
 - [x] New pipeline syntax in Python
 - [ ] Pythonic VTK vision
-- [ ] New arrays in Python
+- [x] New arrays in Python
 - [ ] Julia with VTK
 - [x] VTK with trame
 - [ ] VTK with imgui-bundle
 
 Pythonic API series (planned 2026-09-24, in suggested order):
 
-- [ ] Finish "VTK Arrays in Python, Reprise" (= New arrays in Python; move implicit arrays to their own post)
-- [ ] Why VTK Arrays Are Not NumPy Arrays (Anymore) (the "philosophy" follow-up; draft in vtk-arrays-not-numpy/)
-- [ ] Who Owns This Memory? (draft in vtk-arrays-memory/)
-- [ ] Arrays That Aren't There (draft in vtk-implicit-arrays/)
+- [x] Finish "VTK Arrays in Python, Reprise" (= New arrays in Python; move implicit arrays to their own post)
+- [x] Why VTK Arrays Are Not NumPy Arrays (Anymore) (the "philosophy" follow-up; draft in vtk-arrays-not-numpy/)
+- [x] Who Owns This Memory? (draft in vtk-arrays-memory/)
+- [x] Arrays That Aren't There (draft in vtk-implicit-arrays/)
 - [ ] Math on Meshes (draft in vtk-math-on-meshes/)
 - [ ] Datasets Are Python Objects (draft in vtk-datasets-in-python/)
 - [ ] One Array, Many Pieces (= Composite and parallel data; draft in vtk-composite-and-parallel/)

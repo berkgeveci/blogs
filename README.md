@@ -40,6 +40,10 @@ These posts were originally published on
 | 2026-02-25 | [VTK + Tcl/Tk: The Return](vtk-tcl-tk/vtk-tcl-tk.md) | Reviving VTK's Tcl/Tk bindings via Python interop |
 | 2026-03-02 | [Basic Trame + VTK in Jupyter](basic-trame/basic-trame.md) | Interactive VTK exploration with trame in Jupyter |
 | 2026-03-14 | [Pipelines in Python](pipelines-in-python/pipelines-in-python.md) | Python pipeline operator shortcuts |
+| 2026-10-06 | [VTK Arrays in Python, Reprise](vtk-arrays-in-python/vtk-arrays-in-python.md) | The new Python array classes |
+| 2026-10-28 | [Why VTK Arrays Are Not NumPy Arrays (Anymore)](vtk-arrays-not-numpy/vtk-arrays-not-numpy.md) | The design behind the new Python array classes |
+| 2026-11-04 | [Who Owns This Memory?](vtk-arrays-memory/vtk-arrays-memory.md) | Memory ownership when VTK and numpy share arrays |
+| 2026-11-11 | [Arrays That Aren't There](vtk-implicit-arrays/vtk-implicit-arrays.md) | Implicit arrays from Python |
 
 ## Structure
 

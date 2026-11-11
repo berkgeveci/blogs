@@ -1,6 +1,6 @@
 # Who Owns This Memory?
 
-In my [last blog](../vtk-arrays-not-numpy/vtk-arrays-not-numpy.md), I said
+In my [last blog](https://www.kitware.com/why-vtk-arrays-are-not-numpy-arrays-anymore/), I said
 that `to_numpy()` gives you a view for some VTK arrays and a copy for others.
 That deserves a closer look. When two libraries share memory, the interesting
 question is always the same: who owns it? Who frees it, and when? Let's start

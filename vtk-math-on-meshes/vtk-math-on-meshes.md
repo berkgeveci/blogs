@@ -1,9 +1,9 @@
 # Math on Meshes
 
-In my very [first numpy blog](../vtk-python/vtk-python.md) back in 2014, I
+In my very [first numpy blog](https://www.kitware.com/improved-vtk-numpy-integration/) back in 2014, I
 closed with a teaser: the gradient of a field on an unstructured grid, "a
 concept that does not exist in numpy". A few blogs ago, I also said there was
-[a lot more to say](../vtk-arrays-not-numpy/vtk-arrays-not-numpy.md) about
+[a lot more to say](https://www.kitware.com/why-vtk-arrays-are-not-numpy-arrays-anymore/) about
 `vtkmodules.util.functions`. Let's say it.
 
 By now, VTK arrays do everything numpy does on values and tuples. What numpy
@@ -37,7 +37,7 @@ A few things to note:
 * We never told `vorticity()` about the mesh. `u` came from `point_data`, so
   it knows its dataset, and `functions` finds the mesh through the array.
 * `x` and `y` are columns of the image's implicit point array (see my
-  [last blog](../vtk-implicit-arrays/vtk-implicit-arrays.md)), and
+  [last blog](https://www.kitware.com/arrays-that-arent-there/)), and
   `make_vector()` builds a 3-component array out of them, with z set to
   zero.
 * The answers are exact. The field is linear, so cell derivatives get it
@@ -71,10 +71,6 @@ VTK stores a tensor as 9 components per tuple, row by row, so `strain()` and
 as they are. One thing to know: `eigenvalue()` and `eigenvector()` only handle
 symmetric tensors, like strain. Hand them a non-symmetric one, such as the
 velocity gradient itself, and you get zeros back.
-
-TODO(Berk): passing `s` straight to `eigenvalue()` needs the tensor-layout fix
-(branch `python-functions-tensor-layout`, for 9.7.2). Before it, the matrix
-functions wanted `(n, 3, 3)` and you had to `reshape(-1, 3, 3)` first.
 
 ## Same code, any mesh
 
@@ -137,6 +133,3 @@ with `dataset_adapter`, which is deprecated. On the new arrays it fails with an
 
 In my next blog, I will step back from arrays to the datasets they live in,
 and build points and cells straight from numpy.
-
-TODO(Berk): thanks. Git history credits `functions.py` to you; the 2014
-`algorithms` module it replaces was yours too.
