@@ -45,7 +45,7 @@ VTKPartitionedArray(shape=(10164,), dtype=float32, blocks=4)
 >>> [a.shape for a in rtdata.arrays]
 [(2541,), (2541,), (2541,), (2541,)]
 >>> rtdata.min(), rtdata.max()
-(np.float64(37.35310363769531), np.float64(276.8288269042969))
+(np.float32(37.353104), np.float32(276.82883))
 ```
 
 `rtdata` is a `VTKPartitionedArray`. It doesn't copy the pieces into one
@@ -59,7 +59,7 @@ Math works piece by piece, and the result is partitioned too:
 ```python
 >>> z = (rtdata - rtdata.mean()) / rtdata.std()
 >>> z
-VTKPartitionedArray(shape=(10164,), dtype=float64, blocks=4)
+VTKPartitionedArray(shape=(10164,), dtype=float32, blocks=4)
 >>> pieces.point_data['z'] = z
 >>> pieces.GetPartition(2).point_data.keys()
 ('RTData', 'z')
@@ -117,7 +117,7 @@ its own:
 >>> flag.arrays
 [NoneArray, VTKAOSArray(shape=(2541,), dtype=int64), NoneArray, NoneArray]
 >>> flag.sum()
-np.float64(2541.0)
+np.int64(2541)
 >>> (flag * 2).arrays
 [NoneArray, VTKAOSArray(shape=(2541,), dtype=int64), NoneArray, NoneArray]
 ```
@@ -136,8 +136,8 @@ has per-block versions of its reductions (`sum_per_block()`,
 [np.float32(276.82883), np.float32(266.57025), np.float32(276.82883), np.float32(266.57025)]
 ```
 
-TODO(Berk): printing `functions.max_per_block(rtdata)` itself raises
-`IndexError` in its repr (a bug, in the array TODOs), hence the `.arrays`.
+The result is a partitioned array too, with one value per piece. Its repr
+only gives the shape, so `arrays` is the way to see the values.
 
 ## Many ranks
 
@@ -183,20 +183,15 @@ rank 3: max 266.57 of 276.83, volume 2000 of 8000
 each line are the point of this example. `np.max()` and `vol.sum()` are numpy
 reductions, and they see what this rank has. `functions.max()` and
 `functions.sum()` see what everyone has: they reduce across all ranks through
-VTK's global controller, with mpi4py underneath. Run the same script without
-`mpiexec` and both numbers are the whole wavelet's.
+VTK's global controller. Run the same script without `mpiexec` and both
+numbers are the whole wavelet's.
 
 So numpy reductions are local, and the reductions in `functions` are global.
 Arithmetic, ufuncs and the mesh functions are per piece anyway, so the same
 code runs on one process or on many.
 
 TODO(Berk): where do readers get a VTK with MPI? The global reductions need
-VTK built with MPI and its mpi4py module (`VTK::ParallelMPI4Py`). Also, in a
-build with MPI but without that module, `functions` reductions silently stay
-local on every rank (a bug, in the array TODOs); worth a warning until fixed.
-
-TODO(Berk): don't show boolean masks (`a[a > 250]`) until the int8 comparison
-bug is fixed: they index as integers and give wrong results silently.
+VTK built with MPI (`pvtkpython`), but not mpi4py.
 
 TODO(Berk): next-post teaser.
 

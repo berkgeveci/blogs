@@ -1,5 +1,7 @@
 # VTK Meets pandas and xarray
 
+PS: The examples in this blog require VTK nightly or VTK 10.
+
 Most people who analyze data in Python never touch VTK. They have pandas for
 tables and xarray for labeled, gridded data, often climate and weather data in
 netCDF or Zarr. In
@@ -135,11 +137,8 @@ TODO(Berk): `to_xarray()` exists too, but it makes a flat Dataset with one
 it, or improve it first (dims and coords for image, rectilinear and structured
 data)?
 
-TODO(Berk): the reader loads every time step when asked for time index 0
-(and on its first update), in the array TODOs. Fix before claiming "one step
-at a time" loudly.
+In my next blog, I will step back from the details and talk about why we
+made VTK's Python API more pythonic, and how.
 
 TODO(Berk): thanks. Dan Lipsa wrote the xarray reader; `to_pandas()` /
 `to_xarray()` history.
-
-TODO(Berk): next-post teaser.

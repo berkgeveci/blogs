@@ -1,17 +1,13 @@
 # Math Objects That Behave Like Math
 
+PS: The examples in this blog require VTK nightly or VTK 10.
+
 This series has been about arrays and the datasets they live in. But VTK also
 has small math objects: vectors, colors, matrices and implicit functions. In
 C++, most of them have always had operators. In Python, you used to spell
 everything out: `GetElement(i, j)` for a matrix entry, `Multiply4x4()` for a
 product, `AddFunction()` and `SetOperationTypeToDifference()` to combine two
 shapes. Now they behave like the math they represent.
-
-TODO(Berk): everything in this blog is on master, not in 9.7.x. The tuple
-operators, the matrix API and the implicit function API were merged to master
-July 2-4, 2026, a week after 9.7 branched (rc0, June 25), and weren't
-backported. Say which release they arrive in, and that the nightly wheels have
-them.
 
 ## Vectors and colors
 
@@ -52,9 +48,11 @@ Here is a rotation by 90 degrees about z, followed by a translation:
 >>> m[0, 3], m[:3, 3]
 (1.0, array([1., 2., 3.]))
 >>> ~m
-vtkMatrix4x4([[0.0, 1.0, 0.0, -2.0], [-1.0, 0.0, -0.0, 1.0], [0.0, -0.0, 1.0, -3.0], [-0.0, 0.0, -0.0, 1.0]])
+vtkMatrix4x4([[0.0, 1.0, 0.0, -2.0], [-1.0, -0.0, 0.0, 1.0], [0.0, 0.0, 1.0, -3.0], [0.0, 0.0, 0.0, 1.0]])
 >>> m @ ~m == common_math.vtkMatrix4x4()
 True
+>>> m @ (1, 0, 0, 1)
+array([1., 3., 3., 1.])
 >>> np.asarray(m)[:3, :3]
 array([[ 0., -1.,  0.],
        [ 1.,  0.,  0.],
@@ -68,16 +66,14 @@ A few things to note:
   translation column `m[:3, 3]`, is a numpy array. Assigning works the same
   way, as in `m[:3, 3] = (4, 5, 6)`.
 * `~` inverts and `@` multiplies, and `==` compares entries (a new matrix is
-  the identity).
+  the identity). `@` takes a point too: the rotation takes (1, 0, 0) to
+  (0, 1, 0), and the translation moves it to (1, 3, 3). A singular matrix
+  doesn't invert: `~` raises numpy's `LinAlgError`.
 * `np.asarray(m)` gives the whole matrix to numpy.
 
 Anything in VTK that hands out a matrix hands out one of these, such as a
 transform's `matrix` property, so you can compose, invert and inspect
 transforms without a single `GetElement()`.
-
-TODO(Berk): two gaps. `m @ (1, 0, 0, 1)` raises `TypeError` (you need
-`m.MultiplyPoint()`), and `~m` of a singular matrix silently returns the
-identity. Both in the array TODOs; fix before posting?
 
 ## Implicit functions
 
@@ -145,11 +141,5 @@ shape, 10 times bigger, selecting cells from the wavelet:
 (1536, 8000)
 ```
 
-TODO(Berk): `functions.area()` crashes (segfault) on an empty dataset, such
-as a contour that found nothing. It's a C++ bug in `vtkCellQuality` from 9.7,
-in the array TODOs; a backport candidate.
-
-TODO(Berk): thanks. The tuple operators, matrix and implicit function layers
-are all yours (2026).
-
-TODO(Berk): next-post teaser.
+In my next blog, I will look at selections. They got the same treatment as
+implicit functions: they combine with `|`, `&`, `^` and `~`, like Python sets.

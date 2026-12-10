@@ -1,5 +1,7 @@
 # Selections Are Sets
 
+PS: The examples in this blog require VTK nightly or VTK 10.
+
 If you use ParaView, you have used selections: the points you picked with the
 mouse, the cells that Find Data found. In VTK, a selection (`vtkSelection`)
 is a description of what to select, and `vtkExtractSelection` applies it to
@@ -16,7 +18,6 @@ Let's select the hot points of the wavelet, the ones with `RTData` between
 250 and 300:
 
 ```python
->>> import numpy as np
 >>> from vtkmodules import vtkCommonDataModel as data_model
 >>> from vtkmodules import vtkFiltersExtraction as filters_extraction
 >>> from vtkmodules import vtkImagingCore as imaging_core
@@ -36,14 +37,10 @@ data into the first. The result is an unstructured grid with the 112 hot
 points (and a `vtkOriginalPointIds` array to map them back). numpy agrees:
 
 ```python
->>> rtdata = np.asarray(source().point_data['RTData'])
+>>> rtdata = source().point_data['RTData']
 >>> int(((rtdata >= 250) & (rtdata <= 300)).sum())
 112
 ```
-
-TODO(Berk): the `np.asarray` is there because VTK arrays don't support `&`
-(or `|`, `^`, `~`) today, and comparisons return int8, so masks index wrong.
-Both are in the array TODOs; drop the `np.asarray` once they're fixed.
 
 ## Set algebra
 
@@ -116,21 +113,21 @@ multiblock dataset:
 >>> for i, xfreq in enumerate((60, 70, 80)):
 ...     source.x_freq = xfreq
 ...     blocks.SetBlock(i, source())
->>> last = data_model.vtkSelection().from_blocks([3])
->>> last[0].field_type = 'POINT'
+>>> last = data_model.vtkSelection().from_blocks([3], field_type='POINT')
 >>> extract.SetInputData(1, last & hot)
 >>> result = extract(blocks)
 >>> [ds.number_of_points for ds in result]
 [126]
 ```
 
-TODO(Berk): `from_blocks()` doesn't set a field type, and without one the
-extraction selects nothing (with a misleading "inconsistent field types"
-error), hence the `last[0].field_type` line. Fix before posting? Also, block
-indices are flat: 0 is the multiblock itself, so the third block is 3.
+Block indices are flat: 0 is the multiblock itself, so the third block is 3.
+And the field type has to match the selection it's combined with. A block
+selection selects cells unless told otherwise, and a cell selection `&` a
+point selection extracts nothing (with an error about inconsistent field
+types).
 
-TODO(Berk): everything here is master-only (the selection API was merged
-July 3, 2026, after 9.7 branched); say which release.
+In my next blog, I will look outside VTK, at the tools most people use to
+analyze data in Python: pandas and xarray.
 
-TODO(Berk): thanks. The selection API is yours (2026); Utkarsh Ayachit added
-selection expressions to `vtkSelection` (2018). Next-post teaser.
+Many thanks to Utkarsh Ayachit for adding selection expressions to
+`vtkSelection` in 2018. The set operators are built on them.
