@@ -56,7 +56,7 @@ True
 
 Arrays go in the same way as before, and the surface is ready for anything VTK
 can do. Say, the total area, with the `functions` module from my
-[last blog](../vtk-math-on-meshes/vtk-math-on-meshes.md):
+[last blog](https://www.kitware.com/math-on-meshes/):
 
 ```python
 >>> from vtkmodules.util import functions
@@ -237,17 +237,4 @@ True
 False
 ```
 
-TODO(Berk): assigning a Python list (`house.cell_data['id'] = [0, 1]`) raises
-`TypeError: Could not find a suitable VTK type for object`; only numpy arrays
-and scalars work. Fixed for 9.7.2 on branch `python-data-model-sequences`
-(not merged yet). Once it is in, a line saying lists work too would fit in
-"Cells of different kinds". Also, `vtkPoints(data=)` stores doubles, so
-float32 input is converted (and copied); worth a sentence if you think
-readers will care.
-
-TODO(Berk): next-post teaser. "VTK meets pandas and xarray" (the
-`to_pandas()`/`to_xarray()` side of attributes) or "Composite and parallel
-data".
-
-TODO(Berk): thanks. `data_model.py` history: mostly you, with Sebastien
-Jourdain and Spiros Tsalikis.
+That's it folks.
